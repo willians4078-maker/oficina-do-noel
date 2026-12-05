@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F5C45">
+  <title>Oficina do Noel — Carta do Papai Noel com o nome da criança</title>
+  <meta name="description" content="Carta do Papai Noel, certificado da Lista do Bom Comportamento e etiquetas de presente com o nome de cada criança. Você preenche, vê na hora e baixa o PDF para imprimir. Também para a turma toda.">
+  <meta property="og:title" content="Oficina do Noel — Carta do Papai Noel com o nome da criança">
+  <meta property="og:description" content="Carta do Papai Noel, certificado da Lista do Bom Comportamento e etiquetas de presente com o nome de cada criança. Você preenche, vê na hora e baixa o PDF para imprimir. Também para a turma toda.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://willians4078-maker.github.io/oficina-do-noel/">
+  <meta property="og:image" content="https://willians4078-maker.github.io/oficina-do-noel/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F5C45'/%3E%3Cpath d='M32 9 39 24 56 26 43 38 46 55 32 47 18 55 21 38 8 26 25 24Z' fill='%23D9A441'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/config.js" defer></script>
+  <script src="src/textos.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-pagina="vendas">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo wrap">
+    <a class="marca" href="index.html"><span aria-hidden="true">✦</span> Oficina do Noel</a>
+    <nav aria-label="Principal"><a href="#turma">Para professoras</a><a href="#precos">Os kits</a><a href="gerador.html">Já comprei</a></nav>
+  </header>
+  <main id="conteudo">
+    <section class="hero wrap">
+      <div>
+        <span class="selo">Natal 2026</span>
+        <h1>A carta do Papai Noel com o nome do seu filho, pronta em 1 minuto</h1>
+        <p class="lead">Você conta o que a criança viveu este ano, e o Papai Noel escreve de volta. Vem com certificado da Lista do Bom Comportamento e etiquetas de presente. É só baixar e imprimir.</p>
+        <div class="acoes"><a class="botao" href="#previa">Experimentar grátis</a><a class="link-turma" href="#turma">Sou professora: quero para a turma toda</a></div>
+        <p class="nota">Prévia grátis, sem cadastro. Os nomes não saem do seu aparelho.</p>
+      </div>
+      <div class="hero-arte" aria-label="Uma carta especial do Polo Norte">
+        <span class="estrela estrela-a" aria-hidden="true">✧</span>
+        <canvas id="hero-carta" width="1240" height="1754" aria-label="Exemplo da carta do Papai Noel com marca AMOSTRA"></canvas>
+        <span class="carimbo" aria-hidden="true">Direto do<br>Polo Norte<br>✦</span>
+        <span class="estrela estrela-b" aria-hidden="true">✦</span>
+      </div>
+    </section>
+    <section id="previa" class="secao previa-fundo">
+      <div class="wrap">
+        <div class="cabecalho-secao"><span class="sobretitulo">Prévia grátis</span><h2>Experimente com o nome da criança</h2>
+          <p>Preencha e veja a prévia na hora. Para baixar sem a marca "AMOSTRA", escolha um dos pacotes abaixo.</p></div>
+        <div class="editor-grid">
+          <form id="form-previa" class="painel" aria-label="Personalizar prévia"><div id="crianca-previa"></div></form>
+          <div class="mostruario">
+            <div class="miniaturas">
+              <figure class="miniatura-carta"><canvas id="previa-carta" width="1240" height="1754" aria-label="Prévia da carta com marca AMOSTRA"></canvas><figcaption>Carta do Papai Noel</figcaption></figure>
+              <figure><canvas id="previa-certificado" width="1754" height="1240" aria-label="Prévia do certificado com marca AMOSTRA"></canvas><figcaption>Certificado</figcaption></figure>
+              <figure><canvas id="previa-etiquetas" width="1240" height="1754" aria-label="Prévia das etiquetas com marca AMOSTRA"></canvas><figcaption>Etiquetas de presente</figcaption></figure>
+            </div>
+            <button id="ampliar" class="botao secundario" type="button">Ver a carta grande</button>
+            <p id="status-previa" role="status" aria-live="polite"></p>
+            <div class="acoes"><a class="botao" data-checkout="familia" href="#precos">Liberar o download — R$ 14,90</a><a class="botao secundario" data-checkout="turma" href="#precos">Kit Turma — R$ 29,90</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="secao wrap">
+      <div class="cabecalho-secao"><h2>O que vem no kit</h2></div>
+      <div class="cartoes tres">
+        <article><span class="icone" aria-hidden="true">✉</span><h3>Carta do Papai Noel</h3><p>Escrita para a criança, com o nome dela, o que ela conquistou no ano e um recado carinhoso. Três estilos: clássica, oficina dos duendes e para os pequenininhos.</p></article>
+        <article><span class="icone" aria-hidden="true">✧</span><h3>Certificado da Lista do Bom Comportamento</h3><p>Para pendurar na geladeira ou guardar de lembrança.</p></article>
+        <article><span class="icone" aria-hidden="true">❋</span><h3>Etiquetas de presente</h3><p>"Para: nome da criança / De: Papai Noel", para colar nos presentes da noite de Natal.</p></article>
+      </div>
+    </section>
+    <section id="turma" class="secao turma-fundo">
+      <div class="wrap turma-conteudo"><div><span class="sobretitulo">Para professoras</span><h2>A turma inteira em 1 minuto</h2>
+        <p>Cole a lista de nomes e baixe um PDF com uma carta do Papai Noel, um certificado de Ajudante Oficial do Papai Noel e as etiquetas de lembrancinha para cada aluno. Sem editar um por um.</p>
+        <a class="botao claro" data-checkout="turma" href="#precos">Quero o Kit Turma</a></div>
+        <ul class="lista-destaque"><li>Até 40 alunos por vez</li><li>O seu nome junto com o do Papai Noel</li><li>Nome da turma e da escola no certificado</li><li>Gere de novo quantas vezes precisar</li></ul>
+      </div>
+    </section>
+    <section id="precos" class="secao wrap">
+      <div class="cabecalho-secao"><h2>Escolha o seu kit</h2></div>
+      <div class="cartoes precos">
+        <article><span class="sobretitulo">Para a família</span><h3>Kit Família — R$ 14,90</h3><ul><li>Até 6 crianças por vez</li><li>Carta, certificado e etiquetas</li><li>PDF para imprimir e imagem para mandar no WhatsApp</li><li>Gere de novo quantas vezes quiser</li></ul><a class="botao" data-checkout="familia" href="#precos">Quero o Kit Família</a></article>
+        <article class="preco-turma"><span class="sobretitulo">Para professoras</span><h3>Kit Turma — R$ 29,90</h3><ul><li>Até 40 alunos por vez</li><li>Carta, certificado de Ajudante Oficial e etiquetas de lembrancinha</li><li>Inclui também o modo Família</li></ul><a class="botao verde" data-checkout="turma" href="#precos">Quero o Kit Turma</a></article>
+      </div>
+      <p class="nota central">Pagamento único por Pix ou cartão, pela Kiwify. O acesso chega no seu e-mail logo depois que o pagamento é confirmado. Garantia de 7 dias.</p>
+    </section>
+    <section class="secao passos-fundo"><div class="wrap"><div class="cabecalho-secao"><h2>Como funciona</h2></div>
+      <ol class="passos"><li>Escolha o kit e pague pela Kiwify, com Pix ou cartão.</li><li>Receba no e-mail o link de acesso e o seu código.</li><li>Preencha, confira a prévia e baixe o PDF. Imprima em casa, numa papelaria ou mande a imagem pelo WhatsApp.</li></ol>
+    </div></section>
+    <section class="secao wrap faq"><div class="cabecalho-secao"><h2>Perguntas frequentes</h2></div>
+      <details><summary>Preciso ter impressora?</summary><p>Não. Dá para imprimir numa papelaria ou mandar a imagem pelo WhatsApp. Em papel A4 comum já fica bonito; em papel mais grosso, fica ainda melhor.</p></details>
+      <details><summary>Funciona no celular?</summary><p>Sim. Dá para preencher, ver a prévia e baixar tudo pelo celular.</p></details>
+      <details><summary>O que preciso preencher?</summary><p>Só o nome é obrigatório. Idade, cidade, uma conquista do ano, uma gentileza, um desafio para o ano que vem e o pedido de presente são opcionais e deixam a carta mais pessoal.</p></details>
+      <details><summary>O Papai Noel promete o presente?</summary><p>Só se você quiser. O pedido é opcional: se ficar em branco, a carta não fala de presente.</p></details>
+      <details><summary>Os nomes ficam guardados em algum lugar?</summary><p>Não. Tudo é montado no seu próprio aparelho, e os nomes não são enviados para nenhum servidor.</p></details>
+      <details><summary>E se eu errar um nome?</summary><p>É só corrigir e baixar de novo, quantas vezes quiser.</p></details>
+      <details><summary>Como recebo o acesso?</summary><p>A Kiwify envia o link e o código para o e-mail da compra assim que o pagamento é confirmado.</p></details>
+      <details><summary>Posso pedir reembolso?</summary><p>Sim, em até 7 dias, pela própria Kiwify.</p></details>
+    </section>
+  </main>
+  <footer class="rodape wrap"><a class="marca" href="index.html">✦ Oficina do Noel</a><p>Oficina do Noel · Natal 2026 · Produto digital vendido pela Kiwify.</p><p data-suporte hidden></p><p>Ilustrações originais. O Papai Noel é uma figura tradicional do Natal.</p></footer>
+  <dialog id="modal-carta" aria-labelledby="titulo-modal"><div class="modal-topo"><h2 id="titulo-modal">Carta do Papai Noel</h2><button id="fechar-modal" class="botao secundario" type="button">Fechar</button></div><canvas id="carta-grande" width="1240" height="1754" aria-label="Carta ampliada com marca AMOSTRA"></canvas></dialog>
+  <noscript><p class="aviso">Ative o JavaScript do navegador para montar a prévia no seu aparelho.</p></noscript>
+</body>
+</html>

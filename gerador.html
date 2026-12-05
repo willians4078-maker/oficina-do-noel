@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F5C45">
+  <title>Área do comprador — Oficina do Noel</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F5C45'/%3E%3Cpath d='M32 9 39 24 56 26 43 38 46 55 32 47 18 55 21 38 8 26 25 24Z' fill='%23D9A441'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/config.js" defer></script><script src="src/textos.js" defer></script>
+  <script src="js/acesso.js" defer></script><script src="js/render.js" defer></script>
+  <script src="vendor/jspdf.umd.min.js" defer></script><script src="js/app.js" defer></script>
+</head>
+<body data-pagina="gerador">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo wrap"><a class="marca" href="index.html"><span aria-hidden="true">✦</span> Oficina do Noel</a><span class="selo">Natal 2026</span></header>
+  <main id="conteudo" class="wrap area-comprador">
+    <h1>Área do comprador</h1>
+    <section id="bloqueio" class="painel acesso">
+      <p>Digite o código que chegou no seu e-mail junto com o link de acesso.</p>
+      <form id="form-acesso"><label for="codigo">Código de acesso</label><input id="codigo" name="codigo" placeholder="NOEL-..." autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="erro-acesso"><button class="botao" type="submit">Liberar</button></form>
+      <p id="erro-acesso" class="erro" role="alert" hidden>Código não reconhecido. Confira se copiou o código inteiro, com os tracinhos.</p>
+      <a href="index.html#precos">Ainda não comprou? Veja os kits</a>
+    </section>
+    <section id="oficina" hidden>
+      <div class="abas" role="tablist" aria-label="Modo de criação">
+        <button id="aba-familia" type="button" role="tab" aria-controls="painel-familia" aria-selected="true">Família</button>
+        <button id="aba-turma" type="button" role="tab" aria-controls="painel-turma" aria-selected="false" tabindex="-1">Turma (professora)<span id="cadeado" hidden> 🔒</span></button>
+      </div>
+      <form id="form-kit" novalidate>
+        <fieldset id="campos-kit" class="fieldset-livre">
+          <div class="editor-grid">
+            <div>
+              <section id="painel-familia" role="tabpanel" aria-labelledby="aba-familia"><div id="criancas"></div><button id="adicionar" class="botao secundario" type="button">+ Adicionar outra criança</button></section>
+              <section id="painel-turma" role="tabpanel" aria-labelledby="aba-turma" hidden>
+                <div id="turma-bloqueada" class="painel" hidden><p>Disponível no Kit Turma.</p><a class="botao" data-checkout="turma" href="index.html#precos">Conhecer o Kit Turma</a></div>
+                <fieldset id="campos-turma" class="painel fieldset-livre">
+                  <legend>Dados da turma</legend>
+                  <label for="prof">Nome da professora ou do professor, do jeito que as crianças chamam *</label><input id="prof" name="prof" maxlength="120" placeholder="Tia Bia" required>
+                  <label for="profGenero">Você é:</label><select id="profGenero" name="profGenero"><option value="f">professora</option><option value="m">professor</option></select>
+                  <label for="turma">Turma (opcional)</label><input id="turma" name="turma" maxlength="120" placeholder="Pré II B">
+                  <label for="escola">Escola (opcional)</label><input id="escola" name="escola" maxlength="120" placeholder="EMEI Pequeno Príncipe">
+                  <label for="cidade-turma">Cidade (opcional)</label><input id="cidade-turma" name="cidade" maxlength="120">
+                  <label for="alunos">Lista de alunos, um nome por linha *</label><textarea id="alunos" name="alunos" rows="12" maxlength="8000" required aria-describedby="dica-alunos contador"></textarea>
+                  <p id="dica-alunos" class="dica">Quer "Querido" ou "Querida"? Escreva - m ou - f depois do nome (ex.: Ana - f). Sem isso, a carta começa com "Olá, nome!". Até 40 alunos por vez.</p>
+                  <p id="contador" class="contador" aria-live="polite">0 alunos</p>
+                </fieldset>
+              </section>
+            </div>
+            <aside id="saida-kit" class="saida-kit painel">
+              <fieldset class="incluir"><legend>O que incluir</legend><label><input type="checkbox" name="incluir" value="carta" checked> Carta</label><label><input type="checkbox" name="incluir" value="certificado" checked> Certificado</label><label><input type="checkbox" name="incluir" value="etiquetas" checked> Etiquetas</label></fieldset>
+              <figure><canvas id="previa-kit" width="1240" height="1754" aria-label="Prévia da primeira página sem marca d’água"></canvas><figcaption id="legenda-kit">Prévia da primeira página</figcaption></figure>
+              <button id="baixar-pdf" class="botao" type="submit">Baixar PDF para imprimir</button>
+              <div id="downloads-png" class="downloads-png"></div>
+              <p>Imprima em papel A4, com a escala em 100% (tamanho real).</p>
+            </aside>
+          </div>
+        </fieldset>
+        <p id="progresso" class="progresso" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p id="erro-kit" class="erro" role="alert" hidden></p>
+      </form>
+      <details class="trocar-acesso"><summary>Usar outro código de acesso</summary><form id="form-trocar"><label for="outro-codigo">Código de acesso</label><input id="outro-codigo" placeholder="NOEL-..." autocomplete="off" spellcheck="false"><button class="botao secundario" type="submit">Liberar</button><p id="erro-trocar" class="erro" role="alert" hidden>Código não reconhecido. Confira se copiou o código inteiro, com os tracinhos.</p></form></details>
+    </section>
+  </main>
+  <footer class="rodape wrap"><p>Oficina do Noel · Natal 2026 · Produto digital vendido pela Kiwify.</p><p data-suporte hidden></p><p>Ilustrações originais. O Papai Noel é uma figura tradicional do Natal.</p></footer>
+  <noscript><p class="aviso">Ative o JavaScript do navegador para montar o kit no seu aparelho.</p></noscript>
+</body>
+</html>
